@@ -97,3 +97,76 @@
   .home-writing { grid-template-columns: 1fr !important; }
   .home-hero { font-size: 34px !important; }
 }
+
+/* ── Running (/running and /running/<year>) ──────────────────── */
+.run-wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px 80px; --run-muted: #b4bac0; }
+.run-head { padding: 48px 0 40px; display: flex; flex-direction: column; gap: 20px; }
+.run-head h1 { font-size: clamp(42px, 8vw, 76px); line-height: 1; text-transform: uppercase; max-width: 16ch; text-wrap: balance; }
+.run-head p { font-size: 18px; line-height: 1.6; max-width: 52ch; }
+.run-back { font-size: 14px; font-weight: 500; color: var(--color-accent-700); }
+.run-small { font-size: 13px; color: color-mix(in srgb, var(--ind-text) 72%, transparent); }
+
+.run-year { display: grid; grid-template-columns: auto 1fr 1.4fr; align-items: end; gap: 32px; padding: 28px 0; border-top: 1px solid var(--ind-divider); }
+.run-year:last-child { border-bottom: 1px solid var(--ind-divider); }
+.run-year-number { font-size: 64px; line-height: .85; color: var(--color-accent-700); }
+.run-year-text { display: flex; flex-direction: column; gap: 4px; }
+.run-year-text .ind-heading { font-size: 24px; }
+.run-year:hover .run-year-text .ind-heading { text-decoration: underline; text-underline-offset: 4px; }
+.run-year svg { width: 100%; height: 56px; display: block; }
+
+.run-stage { position: sticky; top: 0; z-index: 1; padding: 12px 0; background: var(--ind-bg); }
+.run-chart { position: relative; height: clamp(200px, 38vh, 300px); }
+.run-chart svg { display: block; touch-action: pan-y; }
+.run-step { min-height: 62vh; padding-top: 36px; display: flex; flex-direction: column; gap: 12px; }
+.run-step h2 { font-size: 30px; text-wrap: balance; }
+.run-step p:not(.run-small) { font-size: 18px; line-height: 1.6; max-width: 48ch; }
+
+.run-accent { fill: var(--color-accent); }
+.run-muted { fill: var(--run-muted); }
+.run-gap { fill: var(--run-muted); opacity: .25; }
+.run-grid { stroke: color-mix(in srgb, var(--ind-text) 9%, transparent); }
+.run-axis { stroke: color-mix(in srgb, var(--ind-text) 45%, transparent); }
+.run-label { font-size: 12px; fill: color-mix(in srgb, var(--ind-text) 72%, transparent); }
+.run-note { font-size: 14px; font-weight: 500; fill: var(--ind-text); }
+.run-num { font-size: 11px; font-weight: 700; fill: var(--ind-bg); }
+.run-notes circle { fill: var(--ind-text); }
+.run-tip {
+  position: absolute; transform: translateX(-50%); pointer-events: none; white-space: nowrap;
+  padding: 6px 10px; font-size: 13px; background: var(--color-accent-900); color: var(--ind-bg);
+}
+
+.run-foot { display: grid; gap: 48px; padding-top: 48px; border-top: 1px solid var(--ind-divider); }
+.run-foot section { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.run-foot h2 { font-size: 26px; }
+.run-foot table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; counter-reset: race; }
+.run-foot th { text-align: left; font-size: 13px; font-weight: 400; padding: 0 10px 6px 0; }
+.run-foot td { padding: 12px 10px 12px 0; border-top: 1px solid var(--ind-divider); }
+.run-foot th:nth-child(n+3), .run-foot td:nth-child(n+3) { text-align: right; }
+.run-foot th:last-child, .run-foot td:last-child { padding-right: 0; }
+.run-foot tbody tr { counter-increment: race; }
+.run-foot td:first-child::before {
+  content: counter(race); display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; margin-right: 8px; border-radius: 50%;
+  background: var(--ind-text); color: var(--ind-bg); font-size: 11px; font-weight: 700;
+}
+.run-foot dl > div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--ind-divider); }
+.run-foot dt { color: color-mix(in srgb, var(--ind-text) 72%, transparent); }
+
+@media (min-width: 860px) {
+  .run-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 56px; }
+  .run-stage { order: 2; align-self: start; top: 14vh; }
+  .run-chart { height: clamp(320px, 62vh, 540px); }
+  .run-step { min-height: 88vh; justify-content: center; padding: 0; }
+  .run-step:not(.is-on) { opacity: .4; }
+  .run-foot { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .run-year { grid-template-columns: auto 1fr; gap: 16px 20px; }
+  .run-year svg { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .run-bar { transition: x .7s ease-in-out, y .7s ease-in-out, width .7s ease-in-out, height .7s ease-in-out, opacity .7s, fill .4s; }
+  .run-fade, .run-step { transition: opacity .4s; }
+  .run-notes { animation: run-in .3s .45s both; }
+  @keyframes run-in { from { opacity: 0; } }
+}
