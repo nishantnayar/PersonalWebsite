@@ -94,10 +94,11 @@ export default function HomePage() {
           )}
         </div>
 
-        <nav style={{ display: "flex", gap: 16, fontSize: 13 }}>
+        <nav style={{ display: "flex", flexWrap: "wrap", gap: "8px 16px", fontSize: 13 }}>
           <Link href="/blog" style={{ color: "#f2f2f3" }}>Writing</Link>
           <Link href="/portfolio" style={{ color: "#f2f2f3" }}>Projects</Link>
           <Link href="/visualizations" style={{ color: "#f2f2f3" }}>Visualizations</Link>
+          <Link href="/running" style={{ color: "#f2f2f3" }}>Running</Link>
           {social.linkedin && (
             <a href={social.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: "#f2f2f3" }}>
               Connect

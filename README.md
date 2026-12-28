@@ -17,6 +17,7 @@ Personal site for a Lead Solutions Analyst at JPMorgan Chase who came to data sc
 | `/blog` | Writing feed. Cards pull from `linkedInPosts` in `content/profile.ts` |
 | `/portfolio` | Project cards from `content/portfolio.ts` |
 | `/visualizations` | Storytelling with Data chart makeovers from `content/visualizations.ts` |
+| `/running` | One entry per year, each with its own story at `/running/<year>`, from `content/running/` |
 
 ## Stack
 
@@ -63,6 +64,10 @@ Copy an existing entry in the `projects` array. Fields:
 ### Visualizations → `content/visualizations.ts`
 
 Copy an existing entry. Newest first. Place the chart image in `public/images/` and set `imageUrl`. Optional: `challenge`, `sourceUrl`, `sourceLabel`, `date`.
+
+### Running → `content/running/`
+
+Add the year's runs to `runs.ts`, copy `2026.ts` for the new year, and list it first in `index.ts`. Runs hold only the date, distance and whether they were indoors. Keep start times and places out, since this repo is public.
 
 ## Project structure
 

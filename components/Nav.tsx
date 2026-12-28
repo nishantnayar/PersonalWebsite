@@ -8,6 +8,7 @@ const links = [
   { href: "/blog", label: "Writing" },
   { href: "/portfolio", label: "Projects" },
   { href: "/visualizations", label: "Visualizations" },
+  { href: "/running", label: "Running" },
 ];
 
 export default function Nav() {
