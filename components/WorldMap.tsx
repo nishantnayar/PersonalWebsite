@@ -11,7 +11,11 @@ import {
 
 const GEO_URL =
   "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
-const ACCENT = "#2d5a3d";
+// Matches the homepage design tokens in app/page.tsx
+const ACCENT = "#416180";
+const INK = "#1d2d3d";
+const LAND = "#c5d0db";
+const SEA = "#e6ebf0";
 
 type CityInfo = {
   name: string;
@@ -131,8 +135,12 @@ export default function WorldMap() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full rounded overflow-hidden bg-paper-warm border border-ink/10"
-      style={{ aspectRatio: "16 / 9" }}
+      className="relative w-full overflow-hidden"
+      style={{
+        aspectRatio: "16 / 9",
+        background: SEA,
+        border: "1px solid color-mix(in srgb, #1d1f20 16%, transparent)",
+      }}
     >
       <ComposableMap
         projection="geoNaturalEarth1"
@@ -145,8 +153,9 @@ export default function WorldMap() {
               <Geography
                 key={geo.rsmKey}
                 geography={geo}
-                fill="#d8d4cb"
-                stroke="#ede9e1"
+                tabIndex={-1}
+                fill={LAND}
+                stroke={SEA}
                 strokeWidth={0.5}
                 style={{ outline: "none" }}
               />
@@ -186,7 +195,7 @@ export default function WorldMap() {
               style={{
                 fontSize: "9px",
                 fontWeight: 600,
-                fill: hovered?.name === city.name ? ACCENT : "#4b5563",
+                fill: hovered?.name === city.name ? ACCENT : INK,
                 fontFamily: "inherit",
                 letterSpacing: "0.02em",
                 pointerEvents: "none",
@@ -209,17 +218,20 @@ export default function WorldMap() {
         }}
       >
         {hovered && (
-          <div className="bg-white/95 backdrop-blur-sm border border-gray-200 rounded-xl shadow-lg px-4 py-3 min-w-[220px] max-w-[260px]">
+          <div className="bg-white/95 backdrop-blur-sm border border-gray-200 shadow-md px-4 py-3 min-w-[220px] max-w-[260px]">
             <div className="flex items-center gap-2 mb-1">
               <span
                 className="inline-block w-2 h-2 rounded-full flex-shrink-0"
                 style={{ backgroundColor: ACCENT }}
               />
-              <p className="text-sm font-bold text-gray-900 leading-tight">
+              <p className="text-sm font-bold leading-tight" style={{ color: INK }}>
                 {hovered.name}
               </p>
             </div>
-            <p className="text-[10px] font-medium uppercase tracking-widest text-blue-500 mb-1.5">
+            <p
+              className="text-[10px] font-medium uppercase tracking-widest mb-1.5"
+              style={{ color: ACCENT }}
+            >
               {hovered.period}
             </p>
             <p className="text-xs text-gray-600 leading-snug">{hovered.role}</p>
@@ -235,7 +247,7 @@ export default function WorldMap() {
           transition: "opacity 0.15s",
         }}
       >
-        <p className="text-[10px] text-gray-400 italic">Hover a city</p>
+        <p className="text-[10px] italic" style={{ color: INK }}>Hover a city</p>
       </div>
     </div>
   );

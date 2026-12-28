@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import WorldMapWrapper from "@/components/WorldMapWrapper";
 import { profile } from "@/content/profile";
 
 export const metadata: Metadata = {
@@ -281,6 +282,17 @@ export default function HomePage() {
             </div>
           </>
         )}
+
+        <span style={{ display: "block", fontSize: 13, letterSpacing: ".08em", textTransform: "uppercase", fontWeight: 600, color: "var(--color-accent-700)", margin: "0 0 6px" }}>
+          Global footprint
+        </span>
+        <p style={{ fontSize: 14, margin: "0 0 14px", color: "color-mix(in srgb, var(--color-text) 78%, transparent)" }}>
+          Six cities across three continents
+        </p>
+        {/* Reserves the map's space while it loads on the client */}
+        <div style={{ aspectRatio: "16 / 9", marginBottom: 40 }}>
+          <WorldMapWrapper />
+        </div>
 
         <span style={{ display: "block", fontSize: 13, letterSpacing: ".08em", textTransform: "uppercase", fontWeight: 600, color: "var(--color-accent-700)", margin: "0 0 14px" }}>
           What I write about
