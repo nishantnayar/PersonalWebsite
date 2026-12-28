@@ -125,6 +125,7 @@ Outside of work, he mentors early-career professionals navigating the same cross
     github: "https://github.com/nishantnayar",
     linkedin: "https://www.linkedin.com/in/nishantnayar/",
     medium: "https://medium.com/@nishant-nayar",
+    strava: "https://www.strava.com/athletes/58928703",
     twitter: null,
     // Add more as needed: dribbble, youtube, etc.
   },

@@ -7,6 +7,7 @@ export default function Footer() {
     { href: social.linkedin, label: "LinkedIn" },
     { href: social.github, label: "GitHub" },
     { href: (social as Record<string, string | null>).medium ?? null, label: "Medium" },
+    { href: (social as Record<string, string | null>).strava ?? null, label: "Strava" },
   ].filter((l): l is { href: string; label: string } => Boolean(l.href));
 
   return (

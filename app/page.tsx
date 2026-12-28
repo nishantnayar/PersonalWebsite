@@ -50,6 +50,7 @@ export default function HomePage() {
   const footerLinks = [
     { href: social.github, label: "GitHub" },
     { href: (social as Record<string, string | null>).medium ?? null, label: "Medium" },
+    { href: (social as Record<string, string | null>).strava ?? null, label: "Strava" },
     { href: social.email ? `mailto:${social.email}` : null, label: "Email" },
   ].filter((l): l is { href: string; label: string } => Boolean(l.href));
 
