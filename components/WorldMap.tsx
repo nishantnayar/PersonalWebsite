@@ -148,11 +148,7 @@ export default function WorldMap() {
                 fill="#d8d4cb"
                 stroke="#ede9e1"
                 strokeWidth={0.5}
-                style={{
-                  default: { outline: "none" },
-                  hover: { outline: "none" },
-                  pressed: { outline: "none" },
-                }}
+                style={{ outline: "none" }}
               />
             ))
           }
