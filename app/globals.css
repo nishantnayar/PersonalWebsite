@@ -103,6 +103,9 @@
 .run-head { padding: 48px 0 40px; display: flex; flex-direction: column; gap: 20px; }
 .run-head h1 { font-size: clamp(42px, 8vw, 76px); line-height: 1; text-transform: uppercase; max-width: 16ch; text-wrap: balance; }
 .run-head p { font-size: 18px; line-height: 1.6; max-width: 52ch; }
+.run-head-text { display: flex; flex-direction: column; gap: 20px; }
+.run-head figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.run-head img { width: 100%; height: auto; }
 .run-back { font-size: 14px; font-weight: 500; color: var(--color-accent-700); }
 .run-small { font-size: 13px; color: color-mix(in srgb, var(--ind-text) 72%, transparent); }
 
@@ -127,7 +130,7 @@
 .run-grid { stroke: color-mix(in srgb, var(--ind-text) 9%, transparent); }
 .run-axis { stroke: color-mix(in srgb, var(--ind-text) 45%, transparent); }
 .run-label { font-size: 12px; fill: color-mix(in srgb, var(--ind-text) 72%, transparent); }
-.run-note { font-size: 14px; font-weight: 500; fill: var(--ind-text); }
+.run-note { font-size: 14px; font-weight: 500; fill: var(--ind-text); stroke: var(--ind-bg); stroke-width: 4px; paint-order: stroke; }
 .run-num { font-size: 11px; font-weight: 700; fill: var(--ind-bg); }
 .run-notes circle { fill: var(--ind-text); }
 .run-tip {
@@ -140,11 +143,16 @@
 .run-foot h2 { font-size: 26px; }
 .run-foot table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; counter-reset: race; }
 .run-foot th { text-align: left; font-size: 13px; font-weight: 400; padding: 0 10px 6px 0; }
-.run-foot td { padding: 12px 10px 12px 0; border-top: 1px solid var(--ind-divider); }
-.run-foot th:nth-child(n+3), .run-foot td:nth-child(n+3) { text-align: right; }
+.run-foot td { vertical-align: middle; padding: 16px 10px 16px 0; border-top: 1px solid var(--ind-divider); }
+.run-foot th:nth-last-child(-n+2), .run-foot td:nth-last-child(-n+2) { text-align: right; width: 1%; padding-left: 14px; white-space: nowrap; }
 .run-foot th:last-child, .run-foot td:last-child { padding-right: 0; }
 .run-foot tbody tr { counter-increment: race; }
-.run-foot td:first-child::before {
+.run-foot td.run-medals { white-space: nowrap; width: 1%; padding-right: 16px; }
+.run-medals img { display: block; margin: 0 auto; width: auto; max-width: none; height: 78px; }
+.run-medals img + img { margin-top: 10px; }
+.run-race > span { display: block; }
+.run-race-name { font-size: 18px; font-weight: 500; }
+.run-race-name::before {
   content: counter(race); display: inline-flex; align-items: center; justify-content: center;
   width: 18px; height: 18px; margin-right: 8px; border-radius: 50%;
   background: var(--ind-text); color: var(--ind-bg); font-size: 11px; font-weight: 700;
@@ -153,12 +161,16 @@
 .run-foot dt { color: color-mix(in srgb, var(--ind-text) 72%, transparent); }
 
 @media (min-width: 860px) {
+  .run-head-photo { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 56px; align-items: center; }
   .run-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 56px; }
   .run-stage { order: 2; align-self: start; top: 14vh; }
   .run-chart { height: clamp(320px, 62vh, 540px); }
   .run-step { min-height: 88vh; justify-content: center; padding: 0; }
   .run-step:not(.is-on) { opacity: .4; }
-  .run-foot { grid-template-columns: 1fr 1fr; }
+  .run-foot { grid-template-columns: 1.7fr 1fr; gap: 72px; }
+  .run-medals img { display: inline-block; vertical-align: middle; height: 132px; }
+  .run-medals img + img { margin: 0 0 0 14px; }
+  .run-foot td.run-medals { padding-right: 32px; }
 }
 @media (max-width: 640px) {
   .run-year { grid-template-columns: auto 1fr; gap: 16px 20px; }
