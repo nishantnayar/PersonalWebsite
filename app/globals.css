@@ -167,7 +167,10 @@
   .run-chart { height: clamp(320px, 62vh, 540px); }
   .run-step { min-height: 88vh; justify-content: center; padding: 0; }
   .run-step:not(.is-on) { opacity: .4; }
-  .run-foot { grid-template-columns: 1.7fr 1fr; gap: 72px; }
+  .run-foot { gap: 64px; }
+  .run-foot dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .run-foot dl > div { display: block; }
+  .run-foot dd { font-size: 20px; font-weight: 500; }
   .run-medals img { display: inline-block; vertical-align: middle; height: 132px; }
   .run-medals img + img { margin: 0 0 0 14px; }
   .run-foot td.run-medals { padding-right: 32px; }
