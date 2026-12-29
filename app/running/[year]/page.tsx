@@ -67,14 +67,16 @@ export default async function RunningYearPage({ params }: Props) {
 
         <div className="run-foot">
           {y.medals && (
-            <Image
-              className="run-medals"
-              src={y.medals.src}
-              width={y.medals.width}
-              height={y.medals.height}
-              alt={y.medals.alt}
-              sizes="(max-width: 1080px) 100vw, 1016px"
-            />
+            <figure className="run-medals">
+              <Image
+                src={y.medals.src}
+                width={y.medals.width}
+                height={y.medals.height}
+                alt={y.medals.alt}
+                sizes="(max-width: 924px) 100vw, 860px"
+              />
+              {y.medals.caption && <figcaption className="run-small">{y.medals.caption}</figcaption>}
+            </figure>
           )}
           <section>
             <h2 className="ind-heading">Race days</h2>

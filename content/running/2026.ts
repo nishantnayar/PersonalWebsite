@@ -27,7 +27,8 @@ export const year2026: RunningYear = {
     src: "/images/medals-2026.webp",
     width: 1600,
     height: 935,
-    alt: "Four race medals on their ribbons: Shamrock Shuffle, Naperville 5K, Naperville Marathon Races and Turkey Day 5K.",
+    alt: "Four race medals on their ribbons: Shamrock Shuffle, Naperville 5K, Naperville legacy and Turkey Day 5K.",
+    caption: "The one on the light green ribbon is a legacy medal, for running the Naperville race in both 2025 and 2026.",
   },
   through: "December 26",
   chapters: [
