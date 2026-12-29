@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import RunningStory from "@/components/RunningStory";
@@ -25,7 +26,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: y.summary,
     alternates: { canonical: url },
-    openGraph: { title: `${title} | ${profile.name}`, description: y.summary, url, type: "article" },
+    openGraph: {
+      title: `${title} | ${profile.name}`,
+      description: y.summary,
+      url,
+      type: "article",
+      ...(y.photo && { images: [{ url: y.photo.src, width: y.photo.width, height: y.photo.height, alt: y.photo.alt }] }),
+    },
   };
 }
 
@@ -35,15 +42,40 @@ export default async function RunningYearPage({ params }: Props) {
   return (
     <div className="ind-page">
       <div className="run-wrap">
-        <header className="run-head">
-          <Link href="/running" className="run-back">All years</Link>
-          <h1 className="ind-heading">{y.year}: {y.headline}</h1>
-          <p>{y.summary}</p>
+        <header className={`run-head${y.photo ? " run-head-photo" : ""}`}>
+          <div className="run-head-text">
+            <Link href="/running" className="run-back">All years</Link>
+            <h1 className="ind-heading">{y.year}: {y.headline}</h1>
+            <p>{y.summary}</p>
+          </div>
+          {y.photo && (
+            <figure>
+              <Image
+                src={y.photo.src}
+                width={y.photo.width}
+                height={y.photo.height}
+                alt={y.photo.alt}
+                sizes="(max-width: 859px) 100vw, 400px"
+                priority
+              />
+              <figcaption className="run-small">{y.photo.caption}</figcaption>
+            </figure>
+          )}
         </header>
 
         <RunningStory year={y.year} chapters={y.chapters} races={y.races} runs={runs[y.year]} lastYear={runs[y.year - 1] ?? []} />
 
         <div className="run-foot">
+          {y.medals && (
+            <Image
+              className="run-medals"
+              src={y.medals.src}
+              width={y.medals.width}
+              height={y.medals.height}
+              alt={y.medals.alt}
+              sizes="(max-width: 1080px) 100vw, 1016px"
+            />
+          )}
           <section>
             <h2 className="ind-heading">Race days</h2>
             <table>

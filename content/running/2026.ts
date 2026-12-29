@@ -16,6 +16,19 @@ export const year2026: RunningYear = {
   headline: "The year I stopped chasing speed",
   summary:
     "I started running to make a meaningful change in my lifestyle. I spent the spring of 2026 chasing a faster time. Then I found a better target.",
+  photo: {
+    src: "/images/shamrock-shuffle-2026.jpg",
+    width: 800,
+    height: 882,
+    alt: "Nishant in a green Shamrock Shuffle shirt and hat, holding up his finisher medal.",
+    caption: "After the Shamrock Shuffle in March",
+  },
+  medals: {
+    src: "/images/medals-2026.webp",
+    width: 1600,
+    height: 935,
+    alt: "Four race medals on their ribbons: Shamrock Shuffle, Naperville 5K, Naperville Marathon Races and Turkey Day 5K.",
+  },
   through: "December 26",
   chapters: [
     {
@@ -30,7 +43,7 @@ export const year2026: RunningYear = {
     },
     {
       title: "In spring, I chased a time",
-      body: `The day after the Shamrock Run in March, I was already asking how to get faster. I ran ${april.runs} times in April. On May 14 I got what I was after: my fastest mile, 8:50, and my fastest 5K, 32:50.`,
+      body: `The day after the Shamrock Shuffle in March, I was already asking how to get faster. I ran ${april.runs} times in April. On May 14 I got what I was after: my fastest mile, 8:50, and my fastest 5K, 32:50.`,
       note: "The GPS jumped during the third mile, so the true times may be a little slower.",
       view: {
         from: "2026-01-01",
@@ -91,12 +104,12 @@ export const year2026: RunningYear = {
     },
   ],
   races: [
-    { date: "2026-03-22", name: "Shamrock Run", miles: "5.23", time: "1:17:54" },
+    { date: "2026-03-22", name: "Shamrock Shuffle", miles: "5.23", time: "1:17:54" },
     { date: "2026-10-18", name: "Naperville 5K", miles: "3.15", time: "37:26" },
     { date: "2026-11-26", name: "Turkey Trot", miles: "3.05", time: "37:14" },
   ],
   racesNote:
-    "Times are start to stop on my watch. The Shamrock Run recording includes about 12 minutes of standing still.",
+    "Times are start to stop on my watch. The Shamrock Shuffle recording includes about 12 minutes of standing still.",
   facts: [
     { label: "Longest run", value: `${s.longest.miles.toFixed(2)} miles on ${label(s.longest.day)}` },
     {

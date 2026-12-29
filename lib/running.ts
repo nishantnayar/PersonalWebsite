@@ -19,10 +19,15 @@ export type ChapterView = {
 
 export type Chapter = { title: string; body: string; note?: string; view: ChapterView };
 
+// The file goes in public/images.
+export type Photo = { src: string; width: number; height: number; alt: string; caption?: string };
+
 export type RunningYear = {
   year: number;
   headline: string;
   summary: string;
+  photo?: Photo;
+  medals?: Photo;
   through?: string; // set while the year is unfinished
   chapters: Chapter[];
   races: Race[];
