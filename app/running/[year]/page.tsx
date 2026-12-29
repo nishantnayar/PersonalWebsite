@@ -39,6 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function RunningYearPage({ params }: Props) {
   const y = await find(params);
   if (!y) notFound();
+  const hasMedals = y.races.some((r) => r.medals?.length);
   return (
     <div className="ind-page">
       <div className="run-wrap">
@@ -66,27 +67,35 @@ export default async function RunningYearPage({ params }: Props) {
         <RunningStory year={y.year} chapters={y.chapters} races={y.races} runs={runs[y.year]} lastYear={runs[y.year - 1] ?? []} />
 
         <div className="run-foot">
-          {y.medals && (
-            <figure className="run-medals">
-              <Image
-                src={y.medals.src}
-                width={y.medals.width}
-                height={y.medals.height}
-                alt={y.medals.alt}
-                sizes="(max-width: 924px) 100vw, 860px"
-              />
-              {y.medals.caption && <figcaption className="run-small">{y.medals.caption}</figcaption>}
-            </figure>
-          )}
-          <section>
+          <section className="run-races">
             <h2 className="ind-heading">Race days</h2>
             <table>
               <thead>
-                <tr><th>Race</th><th>Date</th><th>Miles</th><th>Time</th></tr>
+                <tr>
+                  {hasMedals && <th>Medal</th>}
+                  <th>Race</th>
+                  <th>Miles</th>
+                  <th>Time</th>
+                </tr>
               </thead>
               <tbody>
                 {y.races.map((r) => (
-                  <tr key={r.date}><td>{r.name}</td><td>{label(toDay(r.date))}</td><td>{r.miles}</td><td>{r.time}</td></tr>
+                  <tr key={r.date}>
+                    {hasMedals && (
+                      <td className="run-medals">
+                        {r.medals?.map((m) => (
+                          <Image key={m.src} src={m.src} width={m.width} height={m.height} alt={m.alt} sizes="160px" />
+                        ))}
+                      </td>
+                    )}
+                    <td className="run-race">
+                      <span className="run-race-name">{r.name}</span>
+                      <span className="run-small">{label(toDay(r.date))}</span>
+                      {r.note && <span className="run-small">{r.note}</span>}
+                    </td>
+                    <td>{r.miles}</td>
+                    <td>{r.time}</td>
+                  </tr>
                 ))}
               </tbody>
             </table>

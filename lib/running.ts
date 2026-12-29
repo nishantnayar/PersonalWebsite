@@ -3,7 +3,7 @@
 
 export type Run = [monthDay: string, miles: number, place: "in" | "out"];
 
-export type Race = { date: string; name: string; miles: string; time: string };
+export type Race = { date: string; name: string; miles: string; time: string; note?: string; medals?: Photo[] };
 
 // What one chapter shows of the shared chart.
 export type ChapterView = {
@@ -27,7 +27,6 @@ export type RunningYear = {
   headline: string;
   summary: string;
   photo?: Photo;
-  medals?: Photo;
   through?: string; // set while the year is unfinished
   chapters: Chapter[];
   races: Race[];

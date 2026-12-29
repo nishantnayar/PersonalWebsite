@@ -23,13 +23,6 @@ export const year2026: RunningYear = {
     alt: "Nishant in a green Shamrock Shuffle shirt and hat, holding up his finisher medal.",
     caption: "After the Shamrock Shuffle in March",
   },
-  medals: {
-    src: "/images/medals-2026.webp",
-    width: 1600,
-    height: 935,
-    alt: "Four race medals on their ribbons: Shamrock Shuffle, Naperville 5K, Naperville legacy and Turkey Day 5K.",
-    caption: "The one on the light green ribbon is a legacy medal, for running the Naperville race in both 2025 and 2026.",
-  },
   through: "December 26",
   chapters: [
     {
@@ -105,9 +98,35 @@ export const year2026: RunningYear = {
     },
   ],
   races: [
-    { date: "2026-03-22", name: "Shamrock Shuffle", miles: "5.23", time: "1:17:54" },
-    { date: "2026-10-18", name: "Naperville 5K", miles: "3.15", time: "37:26" },
-    { date: "2026-11-26", name: "Turkey Trot", miles: "3.05", time: "37:14" },
+    {
+      date: "2026-03-22",
+      name: "Shamrock Shuffle",
+      miles: "5.23",
+      time: "1:17:54",
+      medals: [
+        { src: "/images/medal-2026-shamrock-shuffle.webp", width: 358, height: 438, alt: "Silver Shamrock Shuffle medal on a green ribbon." },
+      ],
+    },
+    {
+      date: "2026-10-18",
+      name: "Naperville 5K",
+      miles: "3.15",
+      time: "37:26",
+      note: "The gold one is a legacy medal, for running it in both 2025 and 2026.",
+      medals: [
+        { src: "/images/medal-2026-naperville-5k.webp", width: 306, height: 381, alt: "Red and silver Naperville 5K medal on a maroon ribbon." },
+        { src: "/images/medal-2026-naperville-legacy.webp", width: 296, height: 381, alt: "Gold Naperville legacy medal on a light green ribbon." },
+      ],
+    },
+    {
+      date: "2026-11-26",
+      name: "Turkey Trot",
+      miles: "3.05",
+      time: "37:14",
+      medals: [
+        { src: "/images/medal-2026-turkey-day-5k.webp", width: 493, height: 570, alt: "Turkey Day 5K medal with a running cartoon turkey, on a red ribbon." },
+      ],
+    },
   ],
   racesNote:
     "Times are start to stop on my watch. The Shamrock Shuffle recording includes about 12 minutes of standing still.",
