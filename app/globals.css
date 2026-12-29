@@ -127,7 +127,7 @@
 .run-grid { stroke: color-mix(in srgb, var(--ind-text) 9%, transparent); }
 .run-axis { stroke: color-mix(in srgb, var(--ind-text) 45%, transparent); }
 .run-label { font-size: 12px; fill: color-mix(in srgb, var(--ind-text) 72%, transparent); }
-.run-note { font-size: 14px; font-weight: 500; fill: var(--ind-text); }
+.run-note { font-size: 14px; font-weight: 500; fill: var(--ind-text); stroke: var(--ind-bg); stroke-width: 4px; paint-order: stroke; }
 .run-num { font-size: 11px; font-weight: 700; fill: var(--ind-bg); }
 .run-notes circle { fill: var(--ind-text); }
 .run-tip {

@@ -5,6 +5,7 @@ import { runs } from "./runs";
 // Hours, records and race times are typed in from Strava.
 const s = yearStats(2026, runs[2026]);
 const last = yearStats(2025, runs[2025]);
+const april = s.between("04-01", "04-30");
 const early = s.between("01-01", "10-31");
 const late = s.between("11-01", "12-31");
 const fall = s.between("08-01", "12-31");
@@ -12,14 +13,14 @@ const lastFall = last.between("08-01", "12-31");
 
 export const year2026: RunningYear = {
   year: 2026,
-  headline: "The year running stuck",
+  headline: "The year I stopped chasing speed",
   summary:
-    "My fastest run came in May. What lasted started in late July, at a slower pace, and I have not missed a week since.",
+    "I started running to make a meaningful change in my lifestyle. I spent the spring of 2026 chasing a faster time. Then I found a better target.",
   through: "December 26",
   chapters: [
     {
       title: `${s.miles.toFixed(0)} miles, one run at a time`,
-      body: `Every bar is a run. There are ${s.runs} of them, and 74 hours on the move. The numbered ones are races.`,
+      body: `Every bar is a run. There are ${s.runs} of them, and the numbered ones are races. The gap in the middle is where the story changes.`,
       view: {
         from: "2026-01-01",
         to: "2027-01-01",
@@ -28,8 +29,8 @@ export const year2026: RunningYear = {
       },
     },
     {
-      title: "Spring peaked on one evening",
-      body: "On May 14 I ran my fastest mile, 8:50, and my fastest 5K, 32:50. My best in 2025 had been 11:09 and 35:48.",
+      title: "In spring, I chased a time",
+      body: `The day after the Shamrock Run in March, I was already asking how to get faster. I ran ${april.runs} times in April. On May 14 I got what I was after: my fastest mile, 8:50, and my fastest 5K, 32:50.`,
       note: "The GPS jumped during the third mile, so the true times may be a little slower.",
       view: {
         from: "2026-01-01",
@@ -40,7 +41,7 @@ export const year2026: RunningYear = {
     },
     {
       title: "Three weeks later, I stopped",
-      body: `From early June to late July I went ${s.gapDays} days without a run.`,
+      body: `I went ${s.gapDays} days without a run. I spent that time looking at what was going wrong, and what I could do better.`,
       view: {
         from: "2026-05-01",
         to: "2026-09-01",
@@ -49,8 +50,8 @@ export const year2026: RunningYear = {
       },
     },
     {
-      title: "Every week since has had a run",
-      body: `That makes ${s.streak} weeks in a row. I am still slower than I was in spring.`,
+      title: "I came back with a different target",
+      body: `Consistency was the key. Not speed, and not a personal record. I have run every week since, ${s.streak} in a row. I am slower than I was in spring, and I am no longer chasing that.`,
       view: {
         from: "2026-07-20",
         to: "2027-01-01",
@@ -69,13 +70,23 @@ export const year2026: RunningYear = {
       },
     },
     {
-      title: "It added up to twice last fall",
-      body: `From August through December I ran ${fall.miles.toFixed(0)} miles, against ${lastFall.miles.toFixed(0)} in the same months of 2025.`,
+      title: "Showing up added up",
+      body: `From August through December I ran ${fall.miles.toFixed(0)} miles, about twice the ${lastFall.miles.toFixed(0)} I ran in the same months of 2025.`,
       view: {
         from: "2026-08-01",
         to: "2027-01-01",
         compare: true,
         says: "Runs from August to December, with 2026 above the line and 2025 below it.",
+      },
+    },
+    {
+      title: "The run I remember",
+      body: "It is not the fast one in May. It is the Turkey Trot on Thanksgiving morning. I was more than four minutes slower than my best 5K. I felt better after it than before, and not completely drained.",
+      view: {
+        from: "2026-11-01",
+        to: "2027-01-01",
+        only: ["2026-11-26"],
+        says: "Runs in November and December, with the Turkey Trot on November 26 highlighted.",
       },
     },
   ],

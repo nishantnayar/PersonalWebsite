@@ -19,7 +19,7 @@ export default function RunningPage() {
       <div className="run-wrap">
         <header className="run-head">
           <h1 className="ind-heading">Running, one year at a time</h1>
-          <p>I add a chapter here at the end of each year.</p>
+          <p>I started running to make a meaningful change in my lifestyle. I add a chapter here at the end of each year.</p>
         </header>
         {runningYears.map((y) => {
           const stats = yearStats(y.year, runs[y.year]);
