@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { DAY, label, toDay, weekStart, yearStats, type Chapter, type Race, type Run } from "@/lib/running";
+import { byWeek, DAY, label, toDay, weekOf, weekStart, yearStats, type Chapter, type Race, type Run } from "@/lib/running";
 
 const LEFT = 20;
 const TOP = 34;
@@ -13,7 +13,7 @@ type Bar = { key: string; day: number; real: number; miles: number; outdoor: boo
 export default function RunningStory({ year, chapters, races, runs, lastYear, turn }: Props) {
   const [active, setActive] = useState(0);
   const [size, setSize] = useState({ w: 640, h: 300 });
-  const [tip, setTip] = useState<{ bar: Bar; below: boolean } | null>(null);
+  const [tip, setTip] = useState<{ x: number; top: number; lines: string[] } | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const steps = useRef<(HTMLElement | null)[]>([]);
 
@@ -53,13 +53,19 @@ export default function RunningStory({ year, chapters, races, runs, lastYear, tu
   const stats = yearStats(year, runs);
   const from = toDay(view.from);
   const to = toDay(view.to);
-  const px = (w - LEFT - 2) / (to - from);
-  const unit = (h - TOP - BOTTOM) / (view.compare ? 12 : 7);
-  const base = TOP + 7 * unit;
+  // A comparison shows whole weeks, but still counts only the days asked for.
+  const first = view.compare ? weekStart(weekOf(from)) : from;
+  const end = view.compare ? weekStart(weekOf(to - 1)) + 7 : to;
+  const px = (w - LEFT - 2) / (end - first);
+  // The tallest week holds about twice the miles of the longest run.
+  const up = view.weekly ? 14 : 7;
+  const ticks = view.weekly ? [12, 8, 4, -4, -8] : [6, 4, 2];
+  const unit = (h - TOP - BOTTOM) / (view.compare ? up + 10 : up);
+  const base = TOP + up * unit;
   const y = (miles: number) => base - miles * unit;
-  const x = (day: number) => LEFT + (day - from) * px;
+  const x = (day: number) => LEFT + (day - first) * px;
   const mid = (day: number) => x(day) + px / 2;
-  const barWidth = Math.max(1.5, Math.min(14, px * 0.72));
+  const barWidth = Math.max(3, Math.min(14, px * 0.9));
   const seen = (day: number) => day >= from && day < to;
 
   const bars = (list: Run[], y0: number): Bar[] =>
@@ -82,7 +88,19 @@ export default function RunningStory({ year, chapters, races, runs, lastYear, tu
     if (standsOut(b)) return after ? "run-after-strong" : "run-before-strong";
     return after ? "run-after-soft" : "run-before";
   };
-  const gapText = Math.min(30, (stats.gapDays * px) / 8);
+  // Last year moves by 52 whole weeks, so each week sits under its match.
+  const inView = (b: Bar) => !view.compare || seen(b.day);
+  const weeksNow = byWeek(now.filter(inView));
+  const weeksBefore = byWeek(before.filter(inView).map((b) => ({ day: b.real + 364, miles: b.miles })));
+  const weekLeft = (week: number) => Math.max(LEFT, x(weekStart(week)) + px * 0.6);
+  const weekWidth = (week: number) => Math.max(0, Math.min(w, x(weekStart(week) + 7) - px * 0.6) - weekLeft(week));
+  const weekSeen = (week: number) => weekStart(week) + 6 >= from && weekStart(week) < to;
+  const weekMiles = (day: number) => weeksNow.find((k) => k.week === weekOf(day))?.miles ?? 0;
+  // The empty space on the chart: between whole weeks when the bars are weeks.
+  const gapEnd = stats.gapFrom + stats.gapDays;
+  const gapLeft = x(view.weekly ? weekStart(weekOf(stats.gapFrom - 1)) + 7 : stats.gapFrom);
+  const gapWidth = x(view.weekly ? weekStart(weekOf(gapEnd)) : gapEnd) - gapLeft;
+  const gapText = Math.min(30, gapWidth / 8);
   const medalRun = view.medal ? now.find(standsOut) : undefined;
   const medalRace = medalRun && races.find((r) => toDay(r.date) === medalRun.day);
   const medal = medalRace?.medals?.[0];
@@ -101,16 +119,34 @@ export default function RunningStory({ year, chapters, races, runs, lastYear, tu
     const r = e.currentTarget.getBoundingClientRect();
     const mx = e.clientX - r.left;
     const below = Boolean(view.compare) && e.clientY - r.top > base;
-    const near = (below ? before : now)
+    if (view.weekly) {
+      const center = (k: { week: number }) => weekLeft(k.week) + weekWidth(k.week) / 2;
+      const k = (below ? weeksBefore : weeksNow)
+        .filter((v) => weekSeen(v.week))
+        .sort((a, b) => Math.abs(center(a) - mx) - Math.abs(center(b) - mx))[0];
+      if (!k) return setTip(null);
+      const start = weekStart(k.week) - (below ? 364 : 0);
+      return setTip({
+        x: center(k),
+        top: below ? base + 8 : Math.max(0, y(k.miles) - 56),
+        lines: [`Week of ${label(start)}`, `${k.miles.toFixed(1)} miles, ${k.runs} ${k.runs === 1 ? "run" : "runs"}`],
+      });
+    }
+    const near = now
       .filter((b) => seen(b.day))
       .sort((a, b) => Math.abs(mid(a.day) - mx) - Math.abs(mid(b.day) - mx))[0];
-    setTip(near ? { bar: near, below } : null);
+    if (!near) return setTip(null);
+    setTip({
+      x: mid(near.day),
+      top: Math.max(0, y(near.miles) - 56),
+      lines: [`${label(near.real)}, ${year}`, `${near.miles.toFixed(2)} miles, ${near.outdoor ? "outdoors" : "indoors"}`],
+    });
   }
 
   return (
     <div className="run-body">
       <div className="run-stage">
-        <div className="run-small">Miles per run</div>
+        <div className="run-small">Miles per {view.weekly ? "week" : "run"}</div>
         <div className="run-chart" ref={box}>
           <svg
             role="img"
@@ -122,21 +158,32 @@ export default function RunningStory({ year, chapters, races, runs, lastYear, tu
             onPointerDown={point}
             onPointerLeave={() => setTip(null)}
           >
-            {[6, 4, 2, -2, -4].map((v) => (
+            {ticks.map((v) => (
               <g key={v} opacity={v > 0 || view.compare ? 1 : 0} className="run-fade">
                 <line x1={LEFT} x2={w} y1={y(v)} y2={y(v)} className="run-grid" />
                 <text x={0} y={y(v) + 4} className="run-label">{Math.abs(v)}</text>
               </g>
             ))}
-            {before.map((b) => (
+            {weeksBefore.map((k) => (
               <rect
-                key={b.key}
+                key={`b${k.week}`}
                 className="run-bar run-before"
-                x={mid(b.day) - barWidth / 2}
-                width={barWidth}
+                x={weekLeft(k.week)}
+                width={weekWidth(k.week)}
                 y={base}
-                height={view.compare ? b.miles * unit : 0}
-                opacity={view.compare && seen(b.day) ? 1 : 0}
+                height={view.compare ? k.miles * unit : 0}
+                opacity={view.compare && weekSeen(k.week) ? 1 : 0}
+              />
+            ))}
+            {weeksNow.map((k) => (
+              <rect
+                key={`w${k.week}`}
+                className={`run-bar ${turn && weekStart(k.week) + 6 >= toDay(turn) ? "run-after" : "run-before"}`}
+                x={weekLeft(k.week)}
+                width={weekWidth(k.week)}
+                y={view.weekly ? y(k.miles) : base}
+                height={view.weekly ? k.miles * unit : 0}
+                opacity={view.weekly && weekSeen(k.week) ? 1 : 0}
               />
             ))}
             {now.map((b) => (
@@ -145,9 +192,9 @@ export default function RunningStory({ year, chapters, races, runs, lastYear, tu
                 className={`run-bar ${tone(b)}`}
                 x={mid(b.day) - barWidth / 2}
                 width={barWidth}
-                y={y(b.miles)}
-                height={b.miles * unit}
-                opacity={seen(b.day) ? 1 : 0}
+                y={view.weekly ? base : y(b.miles)}
+                height={view.weekly ? 0 : b.miles * unit}
+                opacity={!view.weekly && seen(b.day) ? 1 : 0}
               />
             ))}
             <line x1={LEFT} x2={w} y1={base} y2={base} className="run-axis" />
@@ -159,11 +206,12 @@ export default function RunningStory({ year, chapters, races, runs, lastYear, tu
               {view.races &&
                 races.map((r, i) => {
                   const day = toDay(r.date);
-                  const cy = y(Math.max(...now.filter((b) => b.day === day).map((b) => b.miles))) - 13;
+                  const cx = weekLeft(weekOf(day)) + weekWidth(weekOf(day)) / 2;
+                  const cy = y(weekMiles(day)) - 13;
                   return (
                     <g key={r.date}>
-                      <circle cx={mid(day)} cy={cy} r={9} />
-                      <text x={mid(day)} y={cy + 4} textAnchor="middle" className="run-num">{i + 1}</text>
+                      <circle cx={cx} cy={cy} r={9} />
+                      <text x={cx} y={cy + 4} textAnchor="middle" className="run-num">{i + 1}</text>
                     </g>
                   );
                 })}
@@ -175,8 +223,8 @@ export default function RunningStory({ year, chapters, races, runs, lastYear, tu
                   </text>
                 ))}
               {view.gap && (
-                <g className="run-gap" textAnchor="middle" transform={`translate(${x(stats.gapFrom) + (stats.gapDays * px) / 2} 0)`}>
-                  <text y={base - 24 - gapText} fontSize={Math.min(stats.gapDays * px * 0.95, (base - TOP) * 0.95)}>{stats.gapDays}</text>
+                <g className="run-gap" textAnchor="middle" transform={`translate(${gapLeft + gapWidth / 2} 0)`}>
+                  <text y={base - 24 - gapText} fontSize={Math.min(gapWidth * 0.95, (base - TOP) * 0.95)}>{stats.gapDays}</text>
                   <text y={base - 16} fontSize={gapText}>days without a run</text>
                 </g>
               )}
@@ -197,12 +245,7 @@ export default function RunningStory({ year, chapters, races, runs, lastYear, tu
                 </>
               )}
               {view.streak && (
-                <>
-                  <text x={0} y={14} className="run-note">{stats.streak} weeks, one dot each</text>
-                  {Array.from({ length: stats.streak }, (_, k) => (
-                    <circle key={k} cx={x(weekStart(stats.lastWeek - k)) + 3.5 * px} cy={TOP + 6} r={Math.min(5, px * 2.4)} />
-                  ))}
-                </>
+                <text x={0} y={14} className="run-note">{stats.streak} weeks in a row</text>
               )}
               {view.only === "outdoor" && (
                 <>
@@ -214,8 +257,8 @@ export default function RunningStory({ year, chapters, races, runs, lastYear, tu
               )}
               {view.compare && (
                 <>
-                  <text x={LEFT + 6} y={y(6) - 7} className="run-note">{year}: {fall(now)} miles</text>
-                  <text x={LEFT + 6} y={y(-4) + 17} className="run-note">{year - 1}: {fall(before)} miles</text>
+                  <text x={LEFT + 6} y={y(12) - 7} className="run-note">{year}: {fall(now)} miles</text>
+                  <text x={LEFT + 6} y={y(-8) + 17} className="run-note">{year - 1}: {fall(before)} miles</text>
                 </>
               )}
             </g>
@@ -224,12 +267,13 @@ export default function RunningStory({ year, chapters, races, runs, lastYear, tu
             <div
               className="run-tip"
               style={{
-                left: Math.max(66, Math.min(w - 66, mid(tip.bar.day))),
-                top: tip.below ? base + 8 : Math.max(0, y(tip.bar.miles) - 56),
+                left: Math.max(66, Math.min(w - 66, tip.x)),
+                top: tip.top,
               }}
             >
-              <div>{label(tip.bar.real)}, {tip.below ? year - 1 : year}</div>
-              <div>{tip.bar.miles.toFixed(2)} miles, {tip.bar.outdoor ? "outdoors" : "indoors"}</div>
+              {tip.lines.map((t) => (
+                <div key={t}>{t}</div>
+              ))}
             </div>
           )}
         </div>
