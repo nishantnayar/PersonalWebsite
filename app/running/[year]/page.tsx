@@ -64,7 +64,7 @@ export default async function RunningYearPage({ params }: Props) {
           )}
         </header>
 
-        <RunningStory year={y.year} chapters={y.chapters} races={y.races} runs={runs[y.year]} lastYear={runs[y.year - 1] ?? []} />
+        <RunningStory year={y.year} chapters={y.chapters} races={y.races} runs={runs[y.year]} lastYear={runs[y.year - 1] ?? []} turn={y.turn} />
 
         <div className="run-foot">
           <section className="run-races">

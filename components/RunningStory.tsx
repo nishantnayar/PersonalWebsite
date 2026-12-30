@@ -7,10 +7,10 @@ const LEFT = 20;
 const TOP = 34;
 const BOTTOM = 26;
 
-type Props = { year: number; chapters: Chapter[]; races: Race[]; runs: Run[]; lastYear: Run[] };
+type Props = { year: number; chapters: Chapter[]; races: Race[]; runs: Run[]; lastYear: Run[]; turn?: string };
 type Bar = { key: string; day: number; real: number; miles: number; outdoor: boolean };
 
-export default function RunningStory({ year, chapters, races, runs, lastYear }: Props) {
+export default function RunningStory({ year, chapters, races, runs, lastYear, turn }: Props) {
   const [active, setActive] = useState(0);
   const [size, setSize] = useState({ w: 640, h: 300 });
   const [tip, setTip] = useState<{ bar: Bar; below: boolean } | null>(null);
@@ -67,6 +67,19 @@ export default function RunningStory({ year, chapters, races, runs, lastYear }: 
   const standsOut = (b: Bar) =>
     !view.only || (view.only === "outdoor" ? b.outdoor : view.only.some((d) => toDay(d) === b.day));
 
+  // Grey-blue before the turning point, green after it. A darker shade picks runs out.
+  const tone = (b: Bar) => {
+    const after = Boolean(turn) && b.real >= toDay(turn as string);
+    if (!view.only) return after ? "run-after" : "run-before";
+    if (standsOut(b)) return after ? "run-after-strong" : "run-before-strong";
+    return after ? "run-after-soft" : "run-before";
+  };
+  const gapText = Math.min(30, (stats.gapDays * px) / 8);
+  const medalRun = view.medal ? now.find(standsOut) : undefined;
+  const medalRace = medalRun && races.find((r) => toDay(r.date) === medalRun.day);
+  const medal = medalRace?.medals?.[0];
+  const medalHeight = Math.min(160, y(4.5) - 4);
+
   const months = Array.from({ length: 12 }, (_, m) => {
     const a = Math.max(x(Date.UTC(year, m, 1) / DAY), LEFT);
     const b = Math.min(x(Date.UTC(year, m + 1, 1) / DAY), w);
@@ -101,9 +114,6 @@ export default function RunningStory({ year, chapters, races, runs, lastYear }: 
             onPointerDown={point}
             onPointerLeave={() => setTip(null)}
           >
-            {view.gap && (
-              <rect x={x(stats.gapFrom)} width={stats.gapDays * px} y={TOP} height={base - TOP} className="run-gap" />
-            )}
             {[6, 4, 2, -2, -4].map((v) => (
               <g key={v} opacity={v > 0 || view.compare ? 1 : 0} className="run-fade">
                 <line x1={LEFT} x2={w} y1={y(v)} y2={y(v)} className="run-grid" />
@@ -113,7 +123,7 @@ export default function RunningStory({ year, chapters, races, runs, lastYear }: 
             {before.map((b) => (
               <rect
                 key={b.key}
-                className="run-bar run-muted"
+                className="run-bar run-before"
                 x={mid(b.day) - barWidth / 2}
                 width={barWidth}
                 y={base}
@@ -124,7 +134,7 @@ export default function RunningStory({ year, chapters, races, runs, lastYear }: 
             {now.map((b) => (
               <rect
                 key={b.key}
-                className={`run-bar ${standsOut(b) ? "run-accent" : "run-muted"}`}
+                className={`run-bar ${tone(b)}`}
                 x={mid(b.day) - barWidth / 2}
                 width={barWidth}
                 y={y(b.miles)}
@@ -150,15 +160,33 @@ export default function RunningStory({ year, chapters, races, runs, lastYear }: 
                   );
                 })}
               {Array.isArray(view.only) &&
+                !medal &&
                 now.filter(standsOut).map((b) => (
                   <text key={b.key} x={mid(b.day)} y={y(b.miles) - 9} textAnchor="middle" className="run-note">
                     {label(b.day)}
                   </text>
                 ))}
               {view.gap && (
-                <text x={x(stats.gapFrom) + (stats.gapDays * px) / 2} y={(TOP + base) / 2} textAnchor="middle" className="run-note">
-                  {stats.gapDays} days
-                </text>
+                <g className="run-gap" textAnchor="middle" transform={`translate(${x(stats.gapFrom) + (stats.gapDays * px) / 2} 0)`}>
+                  <text y={base - 24 - gapText} fontSize={Math.min(stats.gapDays * px * 0.95, (base - TOP) * 0.95)}>{stats.gapDays}</text>
+                  <text y={base - 16} fontSize={gapText}>days without a run</text>
+                </g>
+              )}
+              {medal && medalRun && medalRace && (
+                <>
+                  <line x1={mid(medalRun.day)} x2={mid(medalRun.day)} y1={y(4.5)} y2={y(medalRun.miles) - 3} className="run-hang" />
+                  <image
+                    href={medal.src}
+                    x={mid(medalRun.day) - (medalHeight * medal.width) / medal.height / 2}
+                    y={y(4.5) - medalHeight}
+                    height={medalHeight}
+                    width={(medalHeight * medal.width) / medal.height}
+                  />
+                  <text x={mid(medalRun.day) + (medalHeight * medal.width) / medal.height / 2 + 12} y={y(4.5) - medalHeight / 2} className="run-note">
+                    {medalRace.name}
+                    <tspan x={mid(medalRun.day) + (medalHeight * medal.width) / medal.height / 2 + 12} dy={18} className="run-label">{label(medalRun.day)}</tspan>
+                  </text>
+                </>
               )}
               {view.streak && (
                 <>
@@ -170,9 +198,9 @@ export default function RunningStory({ year, chapters, races, runs, lastYear }: 
               )}
               {view.only === "outdoor" && (
                 <>
-                  <rect x={LEFT} y={5} width={10} height={10} className="run-accent" />
+                  <rect x={LEFT} y={5} width={10} height={10} className="run-after-strong" />
                   <text x={LEFT + 15} y={14} className="run-note">Outdoors</text>
-                  <rect x={LEFT + 92} y={5} width={10} height={10} className="run-muted" />
+                  <rect x={LEFT + 92} y={5} width={10} height={10} className="run-after-soft" />
                   <text x={LEFT + 107} y={14} className="run-note">Indoors</text>
                 </>
               )}

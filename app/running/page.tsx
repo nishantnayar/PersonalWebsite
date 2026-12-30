@@ -33,7 +33,7 @@ export default function RunningPage() {
               </span>
               <svg viewBox="0 0 366 56" preserveAspectRatio="none" aria-hidden="true">
                 {runs[y.year].map(([md, miles], i) => (
-                  <rect key={i} className="run-accent" x={toDay(`${y.year}-${md}`) - start} width={1.4} y={56 - miles * 8} height={miles * 8} />
+                  <rect key={i} className={y.turn && `${y.year}-${md}` >= y.turn ? "run-after" : "run-before"} x={toDay(`${y.year}-${md}`) - start} width={1.4} y={56 - miles * 8} height={miles * 8} />
                 ))}
               </svg>
             </Link>

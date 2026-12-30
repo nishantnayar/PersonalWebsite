@@ -99,7 +99,7 @@
 }
 
 /* ── Running (/running and /running/<year>) ──────────────────── */
-.run-wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px 80px; --run-muted: #b4bac0; }
+.run-wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px 80px; --run-before: #7a8c9e; --run-after: #1f8a43; --run-after-soft: #459761; --run-after-strong: #125a2c; }
 .run-head { padding: 48px 0 40px; display: flex; flex-direction: column; gap: 20px; }
 .run-head h1 { font-size: clamp(42px, 8vw, 76px); line-height: 1; text-transform: uppercase; max-width: 16ch; text-wrap: balance; }
 .run-head p { font-size: 18px; line-height: 1.6; max-width: 52ch; }
@@ -124,9 +124,13 @@
 .run-step h2 { font-size: 30px; text-wrap: balance; }
 .run-step p:not(.run-small) { font-size: 18px; line-height: 1.6; max-width: 48ch; }
 
-.run-accent { fill: var(--color-accent); }
-.run-muted { fill: var(--run-muted); }
-.run-gap { fill: var(--run-muted); opacity: .25; }
+.run-before { fill: var(--run-before); }
+.run-before-strong { fill: var(--color-accent-900); }
+.run-after { fill: var(--run-after); }
+.run-after-soft { fill: var(--run-after-soft); }
+.run-after-strong { fill: var(--run-after-strong); }
+.run-gap { fill: var(--ind-text); font-family: var(--font-barlow-condensed), system-ui, sans-serif; font-weight: 600; }
+.run-hang { stroke: var(--run-after-strong); stroke-width: 1.5; }
 .run-grid { stroke: color-mix(in srgb, var(--ind-text) 9%, transparent); }
 .run-axis { stroke: color-mix(in srgb, var(--ind-text) 45%, transparent); }
 .run-label { font-size: 12px; fill: color-mix(in srgb, var(--ind-text) 72%, transparent); }
