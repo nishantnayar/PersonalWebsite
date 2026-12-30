@@ -15,6 +15,7 @@ export type ChapterView = {
   gap?: boolean; // shade the longest break
   streak?: boolean; // one dot for each week in the current streak
   compare?: boolean; // last year's runs below the line
+  medal?: boolean; // hang the race medal over the run that stands out
 };
 
 export type Chapter = { title: string; body: string; note?: string; view: ChapterView };
@@ -27,6 +28,7 @@ export type RunningYear = {
   headline: string;
   summary: string;
   photo?: Photo;
+  turn?: string; // the day the story changes: runs from here on are green
   through?: string; // set while the year is unfinished
   chapters: Chapter[];
   races: Race[];

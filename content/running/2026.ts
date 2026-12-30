@@ -23,6 +23,7 @@ export const year2026: RunningYear = {
     alt: "Nishant in a green Shamrock Shuffle shirt and hat, holding up his finisher medal.",
     caption: "After the Shamrock Shuffle in March",
   },
+  turn: "2026-07-26",
   through: "December 26",
   chapters: [
     {
@@ -50,10 +51,10 @@ export const year2026: RunningYear = {
       title: "Three weeks later, I stopped",
       body: `I went ${s.gapDays} days without a run. I spent that time looking at what was going wrong, and what I could do better.`,
       view: {
-        from: "2026-05-01",
-        to: "2026-09-01",
+        from: "2026-05-10",
+        to: "2026-08-16",
         gap: true,
-        says: "Runs from May to August, with a long empty stretch in June and July.",
+        says: "Runs from mid May to mid August, with 52 empty days in June and July.",
       },
     },
     {
@@ -67,18 +68,8 @@ export const year2026: RunningYear = {
       },
     },
     {
-      title: "In November, I moved outside",
-      body: `${late.outdoor} of ${late.runs} runs since November 1 were outdoors. Before that it was ${early.outdoor} of ${early.runs}.`,
-      view: {
-        from: "2026-09-15",
-        to: "2027-01-01",
-        only: "outdoor",
-        says: "Runs since mid September. Outdoor runs take over from November.",
-      },
-    },
-    {
       title: "Showing up added up",
-      body: `From August through December I ran ${fall.miles.toFixed(0)} miles, about twice the ${lastFall.miles.toFixed(0)} I ran in the same months of 2025.`,
+      body: `From August through December I ran ${fall.miles.toFixed(0)} miles, about twice the ${lastFall.miles.toFixed(0)} I ran in the same months of 2025. In November I also moved outside: ${late.outdoor} of ${late.runs} runs since then, against ${early.outdoor} of ${early.runs} before.`,
       view: {
         from: "2026-08-01",
         to: "2027-01-01",
@@ -93,6 +84,7 @@ export const year2026: RunningYear = {
         from: "2026-11-01",
         to: "2027-01-01",
         only: ["2026-11-26"],
+        medal: true,
         says: "Runs in November and December, with the Turkey Trot on November 26 highlighted.",
       },
     },
