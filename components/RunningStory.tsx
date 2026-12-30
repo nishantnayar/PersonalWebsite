@@ -27,17 +27,25 @@ export default function RunningStory({ year, chapters, races, runs, lastYear, tu
 
   // The open chapter is the last one whose top has passed a line low on the screen.
   useEffect(() => {
-    const io = new IntersectionObserver(
-      () => {
-        const line = window.innerHeight * 0.63 + 1;
-        const past = steps.current.filter((s) => s && s.getBoundingClientRect().top <= line).length;
-        setActive(Math.max(0, past - 1));
-        setTip(null);
-      },
-      { rootMargin: "-62% 0px -37% 0px" },
-    );
-    steps.current.forEach((s) => s && io.observe(s));
-    return () => io.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.63;
+      const past = steps.current.filter((s) => s && s.getBoundingClientRect().top <= line).length;
+      setActive(Math.max(0, past - 1));
+    };
+    const onScroll = () => {
+      setTip(null);
+      frame ||= requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   const view = chapters[active].view;
@@ -85,7 +93,7 @@ export default function RunningStory({ year, chapters, races, runs, lastYear, tu
     const b = Math.min(x(Date.UTC(year, m + 1, 1) / DAY), w);
     const name = new Date(Date.UTC(year, m, 1)).toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });
     return { name: b - a < 30 ? name[0] : name, center: (a + b) / 2, width: b - a, m };
-  }).filter((m) => m.width > 14);
+  }).filter((m) => m.width >= (view.races ? 14 : 30));
 
   const fall = (list: Bar[]) => list.filter((b) => seen(b.day)).reduce((t, b) => t + b.miles, 0).toFixed(0);
 
@@ -190,7 +198,7 @@ export default function RunningStory({ year, chapters, races, runs, lastYear, tu
               )}
               {view.streak && (
                 <>
-                  <text x={LEFT} y={14} className="run-note">{stats.streak} weeks, one dot each</text>
+                  <text x={0} y={14} className="run-note">{stats.streak} weeks, one dot each</text>
                   {Array.from({ length: stats.streak }, (_, k) => (
                     <circle key={k} cx={x(weekStart(stats.lastWeek - k)) + 3.5 * px} cy={TOP + 6} r={Math.min(5, px * 2.4)} />
                   ))}
@@ -198,10 +206,10 @@ export default function RunningStory({ year, chapters, races, runs, lastYear, tu
               )}
               {view.only === "outdoor" && (
                 <>
-                  <rect x={LEFT} y={5} width={10} height={10} className="run-after-strong" />
-                  <text x={LEFT + 15} y={14} className="run-note">Outdoors</text>
-                  <rect x={LEFT + 92} y={5} width={10} height={10} className="run-after-soft" />
-                  <text x={LEFT + 107} y={14} className="run-note">Indoors</text>
+                  <rect x={0} y={5} width={10} height={10} className="run-after-strong" />
+                  <text x={15} y={14} className="run-note">Outdoors</text>
+                  <rect x={92} y={5} width={10} height={10} className="run-after-soft" />
+                  <text x={107} y={14} className="run-note">Indoors</text>
                 </>
               )}
               {view.compare && (

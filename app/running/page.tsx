@@ -13,6 +13,10 @@ export const metadata: Metadata = {
   openGraph: { title: `Running | ${profile.name}`, description, url: "/running", type: "website" },
 };
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+// One scale for every year, so the charts can be compared.
+const scale = 100 / Math.max(...runningYears.flatMap((y) => runs[y.year].map(([, miles]) => miles)));
+
 export default function RunningPage() {
   return (
     <div className="ind-page">
@@ -27,15 +31,25 @@ export default function RunningPage() {
           return (
             <Link key={y.year} href={`/running/${y.year}`} className="run-year">
               <span className="ind-heading run-year-number">{y.year}</span>
-              <span className="run-year-text">
-                <span className="ind-heading">{y.headline}</span>
-                <span>{stats.miles.toFixed(0)} miles over {stats.runs} runs</span>
-              </span>
-              <svg viewBox="0 0 366 56" preserveAspectRatio="none" aria-hidden="true">
+              <span className="ind-heading run-year-headline">{y.headline}</span>
+              <span className="run-year-total">{stats.miles.toFixed(0)} miles over {stats.runs} runs</span>
+              <svg viewBox="0 0 365 100" preserveAspectRatio="none" aria-hidden="true">
                 {runs[y.year].map(([md, miles], i) => (
-                  <rect key={i} className={y.turn && `${y.year}-${md}` >= y.turn ? "run-after" : "run-before"} x={toDay(`${y.year}-${md}`) - start} width={1.4} y={56 - miles * 8} height={miles * 8} />
+                  <rect
+                    key={i}
+                    className={y.turn && `${y.year}-${md}` >= y.turn ? "run-after" : "run-before"}
+                    x={toDay(`${y.year}-${md}`) - start}
+                    width={0.75}
+                    y={100 - miles * scale}
+                    height={miles * scale}
+                  />
                 ))}
               </svg>
+              <span className="run-year-months" aria-hidden="true">
+                {MONTHS.map((m) => (
+                  <span key={m}>{m}</span>
+                ))}
+              </span>
             </Link>
           );
         })}

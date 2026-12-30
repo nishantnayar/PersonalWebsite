@@ -68,18 +68,8 @@ export const year2026: RunningYear = {
       },
     },
     {
-      title: "In November, I moved outside",
-      body: `${late.outdoor} of ${late.runs} runs since November 1 were outdoors. Before that it was ${early.outdoor} of ${early.runs}.`,
-      view: {
-        from: "2026-09-15",
-        to: "2027-01-01",
-        only: "outdoor",
-        says: "Runs since mid September. Outdoor runs take over from November.",
-      },
-    },
-    {
       title: "Showing up added up",
-      body: `From August through December I ran ${fall.miles.toFixed(0)} miles, about twice the ${lastFall.miles.toFixed(0)} I ran in the same months of 2025.`,
+      body: `From August through December I ran ${fall.miles.toFixed(0)} miles, about twice the ${lastFall.miles.toFixed(0)} I ran in the same months of 2025. In November I also moved outside: ${late.outdoor} of ${late.runs} runs since then, against ${early.outdoor} of ${early.runs} before.`,
       view: {
         from: "2026-08-01",
         to: "2027-01-01",
