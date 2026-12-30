@@ -13,8 +13,9 @@ export type ChapterView = {
   only?: "outdoor" | string[]; // runs that stand out: outdoor ones, or these dates
   races?: boolean; // number the races
   gap?: boolean; // shade the longest break
-  streak?: boolean; // one dot for each week in the current streak
-  compare?: boolean; // last year's runs below the line
+  weekly?: boolean; // one bar for each week instead of each run
+  streak?: boolean; // count the weeks in the current streak
+  compare?: boolean; // last year below the line; use with weekly
   medal?: boolean; // hang the race medal over the run that stands out
 };
 
@@ -44,6 +45,18 @@ export const label = (day: number) =>
 // Weeks start on Monday. Day 0 (January 1, 1970) was a Thursday.
 export const weekOf = (day: number) => Math.floor((day + 3) / 7);
 export const weekStart = (week: number) => week * 7 - 3;
+
+// Miles and number of runs for each week that has one, oldest first.
+export function byWeek(rows: { day: number; miles: number }[]) {
+  const weeks = new Map<number, { week: number; miles: number; runs: number }>();
+  rows.forEach((r) => {
+    const w = weeks.get(weekOf(r.day)) ?? { week: weekOf(r.day), miles: 0, runs: 0 };
+    w.miles += r.miles;
+    w.runs += 1;
+    weeks.set(w.week, w);
+  });
+  return [...weeks.values()].sort((a, b) => a.week - b.week);
+}
 
 export function yearStats(year: number, runs: Run[]) {
   const list = runs.map(([md, miles, place]) => ({ day: toDay(`${year}-${md}`), miles, place }));

@@ -27,13 +27,14 @@ export const year2026: RunningYear = {
   through: "December 26",
   chapters: [
     {
-      title: `${s.miles.toFixed(0)} miles, one run at a time`,
-      body: `Every bar is a run. There are ${s.runs} of them, and the numbered ones are races. The gap in the middle is where the story changes.`,
+      title: `${s.miles.toFixed(0)} miles, one week at a time`,
+      body: `Every bar is a week, and together they hold ${s.runs} runs. The numbers mark races. The gap in the middle is where the story changes.`,
       view: {
         from: "2026-01-01",
         to: "2027-01-01",
+        weekly: true,
         races: true,
-        says: "Every run of 2026, one bar each, with a gap from early June to late July.",
+        says: "Miles for each week of 2026, with a gap from early June to late July.",
       },
     },
     {
@@ -41,10 +42,10 @@ export const year2026: RunningYear = {
       body: `The day after the Shamrock Shuffle in March, I was already asking how to get faster. I ran ${april.runs} times in April. On May 14 I got what I was after: my fastest mile, 8:50, and my fastest 5K, 32:50.`,
       note: "The GPS jumped during the third mile, so the true times may be a little slower.",
       view: {
-        from: "2026-01-01",
-        to: "2026-06-10",
+        from: "2026-03-16",
+        to: "2026-06-08",
         only: ["2026-05-14"],
-        says: "Runs from January to early June, with the May 14 run highlighted.",
+        says: "Runs from mid March to early June, with the May 14 run highlighted.",
       },
     },
     {
@@ -63,8 +64,9 @@ export const year2026: RunningYear = {
       view: {
         from: "2026-07-20",
         to: "2027-01-01",
+        weekly: true,
         streak: true,
-        says: "Runs since late July, with a dot for every week that had one.",
+        says: "Miles for each week since late July, without a week missed.",
       },
     },
     {
@@ -73,8 +75,9 @@ export const year2026: RunningYear = {
       view: {
         from: "2026-08-01",
         to: "2027-01-01",
+        weekly: true,
         compare: true,
-        says: "Runs from August to December, with 2026 above the line and 2025 below it.",
+        says: "Miles for each week from August to December, with 2026 above the line and 2025 below it.",
       },
     },
     {
