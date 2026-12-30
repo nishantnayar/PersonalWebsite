@@ -52,10 +52,11 @@ export const year2026: RunningYear = {
       title: "Three weeks later, I stopped",
       body: `I went ${s.gapDays} days without a run. I spent that time looking at what was going wrong, and what I could do better.`,
       view: {
-        from: "2026-05-10",
-        to: "2026-08-16",
+        from: "2026-05-11",
+        to: "2026-08-17",
+        weekly: true,
         gap: true,
-        says: "Runs from mid May to mid August, with 52 empty days in June and July.",
+        says: "Miles for each week from mid May to mid August, with 52 days without a run in June and July.",
       },
     },
     {

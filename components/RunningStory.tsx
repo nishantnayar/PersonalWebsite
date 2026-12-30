@@ -96,7 +96,11 @@ export default function RunningStory({ year, chapters, races, runs, lastYear, tu
   const weekWidth = (week: number) => Math.max(0, Math.min(w, x(weekStart(week) + 7) - px * 0.6) - weekLeft(week));
   const weekSeen = (week: number) => weekStart(week) + 6 >= from && weekStart(week) < to;
   const weekMiles = (day: number) => weeksNow.find((k) => k.week === weekOf(day))?.miles ?? 0;
-  const gapText = Math.min(30, (stats.gapDays * px) / 8);
+  // The empty space on the chart: between whole weeks when the bars are weeks.
+  const gapEnd = stats.gapFrom + stats.gapDays;
+  const gapLeft = x(view.weekly ? weekStart(weekOf(stats.gapFrom - 1)) + 7 : stats.gapFrom);
+  const gapWidth = x(view.weekly ? weekStart(weekOf(gapEnd)) : gapEnd) - gapLeft;
+  const gapText = Math.min(30, gapWidth / 8);
   const medalRun = view.medal ? now.find(standsOut) : undefined;
   const medalRace = medalRun && races.find((r) => toDay(r.date) === medalRun.day);
   const medal = medalRace?.medals?.[0];
@@ -219,8 +223,8 @@ export default function RunningStory({ year, chapters, races, runs, lastYear, tu
                   </text>
                 ))}
               {view.gap && (
-                <g className="run-gap" textAnchor="middle" transform={`translate(${x(stats.gapFrom) + (stats.gapDays * px) / 2} 0)`}>
-                  <text y={base - 24 - gapText} fontSize={Math.min(stats.gapDays * px * 0.95, (base - TOP) * 0.95)}>{stats.gapDays}</text>
+                <g className="run-gap" textAnchor="middle" transform={`translate(${gapLeft + gapWidth / 2} 0)`}>
+                  <text y={base - 24 - gapText} fontSize={Math.min(gapWidth * 0.95, (base - TOP) * 0.95)}>{stats.gapDays}</text>
                   <text y={base - 16} fontSize={gapText}>days without a run</text>
                 </g>
               )}
