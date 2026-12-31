@@ -13,7 +13,7 @@ const lastFall = last.between("08-01", "12-31");
 
 export const year2026: RunningYear = {
   year: 2026,
-  headline: "The year I stopped chasing speed",
+  headline: "The year I slowed down and enjoyed it",
   summary:
     "I started running to make a meaningful change in my lifestyle. I spent the spring of 2026 chasing a faster time. Then I found a better target.",
   photo: {
@@ -24,7 +24,7 @@ export const year2026: RunningYear = {
     caption: "After the Shamrock Shuffle in March",
   },
   turn: "2026-07-26",
-  through: "December 26",
+  through: "December 30",
   chapters: [
     {
       title: `${s.miles.toFixed(0)} miles, one week at a time`,
@@ -61,7 +61,7 @@ export const year2026: RunningYear = {
     },
     {
       title: "I came back with a different target",
-      body: `Consistency was the key. Not speed, and not a personal record. I have run every week since, ${s.streak} in a row. I am slower than I was in spring, and I am no longer chasing that.`,
+      body: `Consistency was the key. Not speed, and not a personal record. I have run every week since, ${s.streak} in a row. I am slower than I was in spring. Somewhere along the way, I started enjoying it.`,
       view: {
         from: "2026-07-20",
         to: "2027-01-01",
