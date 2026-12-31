@@ -24,7 +24,6 @@ export const year2026: RunningYear = {
     caption: "After the Shamrock Shuffle in March",
   },
   turn: "2026-07-26",
-  through: "December 30",
   chapters: [
     {
       title: `${s.miles.toFixed(0)} miles, one week at a time`,
